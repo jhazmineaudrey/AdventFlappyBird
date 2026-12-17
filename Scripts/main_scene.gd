@@ -11,15 +11,25 @@ const GAP_Y_MAX = 435.0
 
 var next_icicle_x = 900.0
 var icicle_list = []
-#all the icicles that currently exist, oldest first
+
+var score = 0 
+var game_over = false
+var can_restart = false 
 
 @onready var player = $Player
 @onready var borders = $Borders
+@onready var score_label = $UI/ScoreLabel 
+@onready var message_label = $UI/MessageLabel
 
-func _process(delta: float) -> void:
+func _ready() -> void: 
+	player.died.connect(_on_player_died)
+
+func _process(_delta: float) -> void:
 	borders.position.x = player.position.x
+	
+	if player.started and not game_over:
+		message_label.hide()
 
-	#keep creating icicles until we've got enough in front of santa
 	while next_icicle_x < player.position.x + SPAWN_AHEAD:
 		spawn_icicles(next_icicle_x)
 		next_icicle_x += SPACING
@@ -28,6 +38,12 @@ func _process(delta: float) -> void:
 	#(they're stored oldest first, so we only ever need to check the first one!)
 	if icicle_list.size() > 0 and icicle_list[0].position.x < player.position.x - 1000.0:
 		icicle_list.pop_front().queue_free()
+		
+	if can_restart and Input.is_action_just_pressed("Jump"):
+		get_tree().reload_current_scene()
+	
+	if can_restart and Input.is_action_just_pressed("Jump"):
+		get_tree().reload_current_scene()
 
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()
@@ -35,3 +51,15 @@ func spawn_icicles(x: float) -> void:
 	#randf_range picks a random decimal number between the two we give it
 	add_child(icicles)
 	icicle_list.append(icicles)
+	icicles.scored.connect(_on_scored)
+
+func _on_scored() -> void:
+	score += 1
+	score_label.text = str(score)
+
+func _on_player_died() -> void:
+	game_over = true
+	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
+	message_label.show()
+	await get_tree().create_timer(0.5).timeout
+	can_restart = true

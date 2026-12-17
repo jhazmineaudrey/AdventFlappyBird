@@ -1,23 +1,26 @@
 [gd_scene format=3 uid="uid://dcyawds43qoat"]
 
 [ext_resource type="Script" uid="uid://eibdo2b55622" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://bimaytq1al1vx" path="res://Assets/bird1.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://odtm1ic8ahj7" path="res://Assets/Santa.png" id="2_cvnsp"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_raa7b"]
-radius = 17.0
-height = 34.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jv6wh"]
+size = Vector2(58, 26)
 
 [node name="Player" type="CharacterBody2D" unique_id=1226469052]
+scale = Vector2(1.245, 1.245)
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=488297402]
-texture = ExtResource("1_v0iea")
+scale = Vector2(1.245, 1.245)
+texture = ExtResource("2_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=870737792]
-shape = SubResource("CapsuleShape2D_raa7b")
+scale = Vector2(1.245, 1.245)
+shape = SubResource("RectangleShape2D_jv6wh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=284347995]
+scale = Vector2(1.245, 1.245)
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
