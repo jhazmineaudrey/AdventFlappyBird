@@ -2,12 +2,13 @@ extends CharacterBody2D
 class_name Player 
 signal died
 
-const SPEED = 250.0
-const GRAVITY = 1500.0
 const FLAP_STRENGTH = -500.0
 
 var started = false
 var alive = true
+var speed = 250.0
+var gravity = 1500.0
+@onready var speed_modifier_timer: Timer = $SpeedModifierTimer
 
 func _physics_process(delta: float) -> void:
 	if not alive:
@@ -15,11 +16,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		velocity.y = FLAP_STRENGTH
 		started = true
+		if speed_modifier_timer.is_stopped():
+			speed_modifier_timer.start()
 	if not started:
 		return
 		
-	velocity.x = SPEED
-	velocity.y += GRAVITY * delta
+	velocity.x = speed
+	velocity.y += gravity * delta
 	move_and_slide()
 	
 	$Sprite2D.rotation = clampf(velocity.y / 1000.0, -0.5, 0.8)
@@ -30,3 +33,8 @@ func _physics_process(delta: float) -> void:
 func die() -> void:
 	alive = false
 	died.emit()
+
+
+func _on_speed_modifier_timer_timeout() -> void:
+	speed += 1
+	gravity += 0.03

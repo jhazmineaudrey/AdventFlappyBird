@@ -24,3 +24,8 @@ scale = Vector2(1.245, 1.245)
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
+
+[node name="SpeedModifierTimer" type="Timer" parent="." unique_id=451790830]
+wait_time = 0.5
+
+[connection signal="timeout" from="SpeedModifierTimer" to="." method="_on_speed_modifier_timer_timeout"]
