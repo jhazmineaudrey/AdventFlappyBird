@@ -41,10 +41,7 @@ func _process(_delta: float) -> void:
 		
 	if can_restart and Input.is_action_just_pressed("Jump"):
 		get_tree().reload_current_scene()
-	
-	if can_restart and Input.is_action_just_pressed("Jump"):
-		get_tree().reload_current_scene()
-
+		
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()
 	icicles.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
@@ -59,7 +56,7 @@ func _on_scored() -> void:
 
 func _on_player_died() -> void:
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
+	message_label.text = "'Space' to Try Again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	can_restart = true
